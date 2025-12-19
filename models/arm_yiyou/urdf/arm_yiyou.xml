@@ -1,0 +1,171 @@
+<mujoco model="arm_yiyou">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+  <default>
+    <default class="robot">
+      <joint damping="1" frictionloss="1" armature="0.5"/>
+      <position kp="50"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0"/>
+      <joint frictionloss="1" armature="0.5"/>
+      <position kp="50"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+    <mesh name="base_link.STL" file="../meshes/base_link.STL" />
+    <mesh name="R1_Link.STL" file="../meshes/R1_Link.STL" />
+    <mesh name="R2_Link.STL" file="../meshes/R2_Link.STL" />
+    <mesh name="R3_Link.STL" file="../meshes/R3_Link.STL" />
+    <mesh name="R4_Link.STL" file="../meshes/R4_Link.STL" />
+    <mesh name="R5_Link.STL" file="../meshes/R5_Link.STL" />
+    <mesh name="R6_Link.STL" file="../meshes/R6_Link.STL" />
+    <mesh name="L1_Link.STL" file="../meshes/L1_Link.STL" />
+    <mesh name="L2_Link.STL" file="../meshes/L2_Link.STL" />
+    <mesh name="L3_Link.STL" file="../meshes/L3_Link.STL" />
+    <mesh name="L4_Link.STL" file="../meshes/L4_Link.STL" />
+    <mesh name="L5_Link.STL" file="../meshes/L5_Link.STL" />
+    <mesh name="L6_Link.STL" file="../meshes/L6_Link.STL" />
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0.00000000 0.00000000 0.47768000" quat="1 0 0 0" childclass="robot">
+      <geom name="base_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="base_link.STL" class="collision" />
+      <geom name="base_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="base_link.STL" class="visual" />
+      <body name="R1_Link" pos="0 -0.1355 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="R1_JOINT" type="hinge" ref="0.0" class="sts3215" range="-3.3 1.57" axis="0 1 0" />
+        <site name="R1_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+        <inertial pos="0.00024625229778921 -0.0402769991545785 0.000194043197793886" quat="1.0 0.0 0.0 0.0" mass="1.18736009495301" diaginertia="0.000535668604406245 0.000501757451372293 0.000637304561693421" />
+        <geom name="R1_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R1_Link.STL" class="collision" />
+        <geom name="R1_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R1_Link.STL" class="visual" />
+        <body name="R2_Link" pos="-5E-05 -0.0475 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="R2_JOINT" type="hinge" ref="0.0" class="sts3215" range="-1.57 0.03" axis="1 0 0" />
+          <site name="R2_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+          <inertial pos="-0.000742812754820915 -2.21313536909185E-05 -0.0628816522296357" quat="1.0 0.0 0.0 0.0" mass="1.16357415095674" diaginertia="0.000686617208964761 0.000698231584480551 0.000421841865570093" />
+          <geom name="R2_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R2_Link.STL" class="collision" />
+          <geom name="R2_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R2_Link.STL" class="visual" />
+          <body name="R3_Link" pos="-0.0008 0 -0.1" quat="1.0 0.0 0.0 0.0">
+            <joint name="R3_JOINT" type="hinge" ref="0.0" class="sts3215" range="-2.96 2.96" axis="0 0 -1" />
+            <site name="R3_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+            <inertial pos="0.000301326163675434 0.00015659573572735 -0.135615910039715" quat="1.0 0.0 0.0 0.0" mass="1.29452394461845" diaginertia="0.000704120585325104 0.00080601961942719 0.000519808467203657" />
+            <geom name="R3_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R3_Link.STL" class="collision" />
+            <geom name="R3_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R3_Link.STL" class="visual" />
+            <body name="R4_Link" pos="5.0643E-05 0.0001909 -0.1508" quat="1.0 0.0 0.0 0.0">
+              <joint name="R4_JOINT" type="hinge" ref="0.0" class="sts3215" range="-0.34 1.95" axis="1 0 0" />
+              <site name="R4_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+              <inertial pos="-3.03969660418874E-05 -0.000185233995239897 -0.0635046979266269" quat="1.0 0.0 0.0 0.0" mass="0.644775781824184" diaginertia="0.000312134118981908 0.000329028791045768 0.000175371229274961" />
+              <geom name="R4_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R4_Link.STL" class="collision" />
+              <geom name="R4_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R4_Link.STL" class="visual" />
+              <body name="R5_Link" pos="-1.5E-05 0 -0.098" quat="1.0 0.0 0.0 0.0">
+                <joint name="R5_JOINT" type="hinge" ref="0.0" class="sts3215" range="-2.96 2.96" axis="0 0 -1" />
+                <site name="R5_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+                <inertial pos="1.60832692237055E-05 -2.98868273904684E-05 -0.118874456007235" quat="1.0 0.0 0.0 0.0" mass="0.581877092612301" diaginertia="0.000178056845016891 0.0002090837280938 0.00014054387417975" />
+                <geom name="R5_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R5_Link.STL" class="collision" />
+                <geom name="R5_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R5_Link.STL" class="visual" />
+                <body name="R6_Link" pos="0 0 -0.12888" quat="1.0 0.0 0.0 0.0">
+                  <joint name="R6_JOINT" type="hinge" ref="0.0" class="sts3215" range="-1.83 1.83" axis="1 0 0" />
+                  <site name="R6_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+                  <inertial pos="5.57276213456609E-10 -2.08421732095232E-08 -0.012193411148155" quat="1.0 0.0 0.0 0.0" mass="0.0406689572549141" diaginertia="1.5435166981026e-05 2.9609468367676e-05 2.35597478319763e-05" />
+                  <geom name="R6_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="R6_Link.STL" class="collision" />
+                  <geom name="R6_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="R6_Link.STL" class="visual" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="L1_Link" pos="0 0.1355 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="L1_JOINT" type="hinge" ref="0.0" class="sts3215" range="-3.3 1.57" axis="0 1 0" />
+        <site name="L1_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+        <inertial pos="-0.000246252297789255 0.0402769991545749 0.000194043197791328" quat="1.0 0.0 0.0 0.0" mass="1.18736009495301" diaginertia="0.000535668604406245 0.000501757451372293 0.000637304561693421" />
+        <geom name="L1_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L1_Link.STL" class="collision" />
+        <geom name="L1_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L1_Link.STL" class="visual" />
+        <body name="L2_Link" pos="5E-05 0.0475 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="L2_JOINT" type="hinge" ref="0.0" class="sts3215" range="-0.03 1.57" axis="1 0 0" />
+          <site name="L2_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+          <inertial pos="0.000742812754749675 2.11698437231067E-05 -0.0628803713592572" quat="1.0 0.0 0.0 0.0" mass="1.16357415095674" diaginertia="0.000686617208964758 0.000698231584480547 0.000421841865570091" />
+          <geom name="L2_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L2_Link.STL" class="collision" />
+          <geom name="L2_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L2_Link.STL" class="visual" />
+          <body name="L3_Link" pos="0.0008 0 -0.099999" quat="1.0 0.0 0.0 0.0">
+            <joint name="L3_JOINT" type="hinge" ref="0.0" class="sts3215" range="-2.96 2.96" axis="0 0 -1" />
+            <site name="L3_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+            <inertial pos="-0.000309943137430045 -0.000157107066302481 -0.139397746670985" quat="1.0 0.0 0.0 0.0" mass="1.23842854812389" diaginertia="0.000615266321273583 0.000717154972894452 0.000505653806194131" />
+            <geom name="L3_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L3_Link.STL" class="collision" />
+            <geom name="L3_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L3_Link.STL" class="visual" />
+            <body name="L4_Link" pos="-5.0643E-05 -0.0001909 -0.1508" quat="1.0 0.0 0.0 0.0">
+              <joint name="L4_JOINT" type="hinge" ref="0.0" class="sts3215" range="-1.95 0.34" axis="1 0 0" />
+              <site name="L4_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+              <inertial pos="3.03969660427151E-05 0.000185234118567024 -0.0635046979266548" quat="1.0 0.0 0.0 0.0" mass="0.644775781824186" diaginertia="0.00031213411898191 0.000329028791045771 0.000175371229274962" />
+              <geom name="L4_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L4_Link.STL" class="collision" />
+              <geom name="L4_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L4_Link.STL" class="visual" />
+              <body name="L5_Link" pos="1.5E-05 0 -0.098" quat="1.0 0.0 0.0 0.0">
+                <joint name="L5_JOINT" type="hinge" ref="0.0" class="sts3215" range="-2.96 2.96" axis="0 0 -1" />
+                <site name="L5_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+                <inertial pos="-1.60832692217802E-05 2.98868273852504E-05 -0.118874456007161" quat="1.0 0.0 0.0 0.0" mass="0.581877092612561" diaginertia="0.0001780568450168 0.0002090837280938 0.000140543874179776" />
+                <geom name="L5_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L5_Link.STL" class="collision" />
+                <geom name="L5_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L5_Link.STL" class="visual" />
+                <body name="L6_Link" pos="0 0 -0.12887" quat="1.0 0.0 0.0 0.0">
+                  <joint name="L6_JOINT" type="hinge" ref="0.0" class="sts3215" range="-1.83 1.83" axis="1 0 0" />
+                  <site name="L6_JOINT_site" pos="0 0 0" quat="1 0 0 0" />
+                  <inertial pos="-5.57277362494071E-10 2.08421705727435E-08 -0.012193411148156" quat="1.0 0.0 0.0 0.0" mass="0.040668957254914" diaginertia="1.54351669810158e-05 2.96094683676703e-05 2.35597478319694e-05" />
+                  <geom name="L6_Link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="L6_Link.STL" class="collision" />
+                  <geom name="L6_Link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="L6_Link.STL" class="visual" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="base_link_site" pos="0 0 0" quat="1 0 0 0" />
+      <camera name="front_camera" mode="track" fovy="90.0" quat="4.329637285359678e-17 4.329637285359677e-17 0.7071067811865475 0.7071067811865476" pos="0.0 2.0 0.5" />
+      <camera name="side_camera" mode="track" fovy="90.0" quat="-0.5 -0.4999999999999999 0.5 0.5000000000000001" pos="-2.0 0.0 0.5" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="R1_JOINT_ctrl" joint="R1_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="R2_JOINT_ctrl" joint="R2_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="R3_JOINT_ctrl" joint="R3_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="R4_JOINT_ctrl" joint="R4_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="R5_JOINT_ctrl" joint="R5_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="R6_JOINT_ctrl" joint="R6_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L1_JOINT_ctrl" joint="L1_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L2_JOINT_ctrl" joint="L2_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L3_JOINT_ctrl" joint="L3_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L4_JOINT_ctrl" joint="L4_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L5_JOINT_ctrl" joint="L5_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+    <position name="L6_JOINT_ctrl" joint="L6_JOINT" forcerange="-50 50" ctrlrange="-3 3"/>
+  </actuator>
+
+  <contact>
+    <exclude body1="base_link" body2="R1_Link" />
+    <exclude body1="R1_Link" body2="R2_Link" />
+    <exclude body1="R2_Link" body2="R3_Link" />
+    <exclude body1="R3_Link" body2="R4_Link" />
+    <exclude body1="R4_Link" body2="R5_Link" />
+    <exclude body1="R5_Link" body2="R6_Link" />
+    <exclude body1="base_link" body2="L1_Link" />
+    <exclude body1="L1_Link" body2="L2_Link" />
+    <exclude body1="L2_Link" body2="L3_Link" />
+    <exclude body1="L3_Link" body2="L4_Link" />
+    <exclude body1="L4_Link" body2="L5_Link" />
+    <exclude body1="L5_Link" body2="L6_Link" />
+  </contact>
+
+  <sensor>
+    <framepos name="R1_JOINT_site_pos" objtype="site" objname="R1_JOINT_site" />
+    <framequat name="R1_JOINT_site_quat" objtype="site" objname="R1_JOINT_site" />
+    <framelinvel name="R1_JOINT_site_linvel" objtype="site" objname="R1_JOINT_site" />
+    <frameangvel name="R1_JOINT_site_angvel" objtype="site" objname="R1_JOINT_site" />
+    <velocimeter name="R1_JOINT_site_vel" site="R1_JOINT_site" />
+  </sensor>
+</mujoco>

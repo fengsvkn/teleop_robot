@@ -1,0 +1,10 @@
+mujoco==3.3.3
+feetech-servo-sdk
+roboticstoolbox-python
+pandas
+lxml
+tqdm
+comtypes
+pygrabber
+pytransform3d
+loguru
